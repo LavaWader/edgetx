@@ -233,12 +233,13 @@ void logsWrite()
     return;
   }
 
-  if (isFunctionActive(FUNCTION_LOGS) && logDelay100ms > 0 && !usbPlugged()) {
-    #if defined(SIMU) || !defined(RTCLOCK)
+  if (isFunctionActive(FUNCTION_LOGS) && logDelay100ms > 0 &&
+      !usbPluggedInStorageMode()) {
+#if defined(SIMU) || !defined(RTCLOCK)
     tmr10ms_t tmr10ms = get_tmr10ms();                                        // tmr10ms works in 10ms increments
     if (lastLogTime == 0 || (tmr10ms_t)(tmr10ms - lastLogTime) >= (tmr10ms_t)(logDelay100ms*10)-1) {
       lastLogTime = tmr10ms;
-    #else
+#else
     {
     #endif
 
@@ -361,8 +362,7 @@ void logsWrite()
         logsClose();
       }
     }
-  }
-  else {
+  } else {
     error_displayed = nullptr;
     logsClose();
     
